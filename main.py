@@ -602,7 +602,9 @@ def write_png(path, pixels):
 
 def main():
     pixels = render()
-    out_dir = '/output' if os.path.isdir('/output') else '.'
+    out_dir = (os.environ.get('MAKEFUN_OUTPUT_DIR')
+               or ('/output' if os.path.isdir('/output') else '.'))
+    os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, 'entry.png')
     size = write_png(path, pixels)
     print(f'wrote {path}: {W}x{H}, {size} bytes')
